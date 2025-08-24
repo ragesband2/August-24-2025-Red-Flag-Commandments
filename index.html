@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Commandments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        .commandments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .commandment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .commandment:hover {
+            transform: translateY(-5px);
+            background-color: #f8f9fa;
+        }
+        
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .number {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .summary-section {
+            border-top: 2px solid #eee;
+            padding-top: 30px;
+            text-align: center;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .summary-emoji {
+            font-size: 4rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .summary-emoji:hover {
+            transform: scale(1.1);
+        }
+        
+        .hidden-text {
+            display: none;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 600px) {
+            .commandments {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚩 Red Flag Commandments</h1>
+        <p class="subtitle">Click any emoji to hear AI advice • Click the summary emoji for key takeaways</p>
+        
+        <div class="commandments">
+            <!-- Commandment 1 -->
+            <div class="commandment" data-commandment="1">
+                <div class="emoji">🚫</div>
+                <div class="number">1.</div>
+                <div>No more stalking their socials!</div>
+            </div>
+            
+            <!-- Commandment 2 -->
+            <div class="commandment" data-commandment="2">
+                <div class="emoji">💔</div>
+                <div class="number">2.</div>
+                <div>Accept it's officially over</div>
+            </div>
+            
+            <!-- Commandment 3 -->
+            <div class="commandment" data-commandment="3">
+                <div class="emoji">⏳</div>
+                <div class="number">3.</div>
+                <div>Healing takes time</div>
+            </div>
+            
+            <!-- Commandment 4 -->
+            <div class="commandment" data-commandment="4">
+                <div class="emoji">👥</div>
+                <div class="number">4.</div>
+                <div>Surround yourself with supporters</div>
+            </div>
+            
+            <!-- Commandment 5 -->
+            <div class="commandment" data-commandment="5">
+                <div class="emoji">🎯</div>
+                <div class="number">5.</div>
+                <div>Focus on YOUR goals</div>
+            </div>
+            
+            <!-- Commandment 6 -->
+            <div class="commandment" data-commandment="6">
+                <div class="emoji">❤️</div>
+                <div class="number">6.</div>
+                <div>Prioritize self-love</div>
+            </div>
+            
+            <!-- Commandment 7 -->
+            <div class="commandment" data-commandment="7">
+                <div class="emoji">🧠</div>
+                <div class="number">7.</div>
+                <div>Mental health first</div>
+            </div>
+            
+            <!-- Commandment 8 -->
+            <div class="commandment" data-commandment="8">
+                <div class="emoji">📵</div>
+                <div class="number">8.</div>
+                <div>Limited/no contact rule</div>
+            </div>
+            
+            <!-- Commandment 9 -->
+            <div class="commandment" data-commandment="9">
+                <div class="emoji">🌟</div>
+                <div class="number">9.</div>
+                <div>Discover new joys</div>
+            </div>
+            
+            <!-- Commandment 10 -->
+            <div class="commandment" data-commandment="10">
+                <div class="emoji">✨</div>
+                <div class="number">10.</div>
+                <div>You deserve better</div>
+            </div>
+        </div>
+        
+        <div class="summary-section">
+            <h2 class="summary-title">Summary & Key Takeaways</h2>
+            <div class="summary-emoji" id="summaryEmoji">📜</div>
+            <div class="hidden-text" id="summaryText">
+                These commandments remind you to prioritize your well-being after heartbreak. Stop dwelling on the past, focus on growth, and remember your worth! Healing isn't linear, but every step forward counts. You've got this!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Speech Synthesis Setup
+        const synth = window.speechSynthesis;
+        
+        // Commandment texts
+        const commandmentTexts = [
+            "Stop stalking your ex on social media. It only hurts you.",
+            "Accept that the relationship is over. Denial prolongs pain.",
+            "Give yourself time to grieve. Healing isn't instant.",
+            "Surround yourself with positive people who lift you up.",
+            "Focus on your personal goals instead of what they're doing.",
+            "Practice self-love daily. You are worthy of happiness.",
+            "Take care of your mental health. Therapy helps if needed.",
+            "Limit contact with your ex. No calls, no texts, no visits.",
+            "Find new hobbies and activities that bring you joy.",
+            "Remember you deserve someone who values you fully."
+        ];
+        
+        // Summary text
+        const summaryText = "These commandments remind you to prioritize your well-being after heartbreak. Stop dwelling on the past, focus on growth, and remember your worth! Healing isn't linear, but every step forward counts. You've got this!";
+        
+        // Add click event listeners to commandments
+        document.querySelectorAll('.commandment').forEach(commandment => {
+            commandment.addEventListener('click', function() {
+                const index = parseInt(this.dataset.commandment) - 1;
+                speakText(commandmentTexts[index]);
+                
+                // Visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+        
+        // Add click event listener to summary emoji
+        document.getElementById('summaryEmoji').addEventListener('click', function() {
+            speakText(summaryText);
+            document.getElementById('summaryText').classList.toggle('hidden-text');
+            
+            // Visual feedback
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // Function to speak text
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9; // Slightly slower for clarity
+            utterance.pitch = 1.1; // Slightly higher pitch for friendly tone
+            
+            // Speak the text
+            synth.speak(utterance);
+        }
+        
+        // Optional: Add keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key >= '1' && e.key <= '0') {
+                const index = parseInt(e.key) - 1;
+                if (index >= 0 && index < commandmentTexts.length) {
+                    speakText(commandmentTexts[index]);
+                }
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                speakText(summaryText);
+                document.getElementById('summaryText').classList.toggle('hidden-text');
+            }
+        });
+    </script>
+</body>
+</html>
